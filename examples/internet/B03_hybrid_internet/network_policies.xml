@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PolicySet xmlns="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17"
+           PolicySetId="network-access-policies"
+           PolicyCombiningAlgId="urn:oasis:names:tc:xacml:3.0:policy-combining-algorithm:deny-overrides">
+
+    <Description>Network Access Control Policies for AS150-AS175</Description>
+
+    <!-- POLICY 1: Allow Ping to ALL AS (except explicitly denied) -->
+    <Policy PolicyId="allow-ping-all"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>Allow ping requests to any AS (unless overridden by deny)</Description>
+        <Rule RuleId="allow-ping-rule" Effect="Permit">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                    <AttributeValue DataType="string">ping</AttributeValue>
+                    <AttributeDesignator
+                        AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+                        Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
+                        DataType="string"
+                        MustBePresent="true"/>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 2: Allow AS153 Ping -->
+    <Policy PolicyId="allow-as153-ping"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>AS153 allows ping</Description>
+        <Rule RuleId="allow-as153-ping-rule" Effect="Permit">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:and">
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">153</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:custom:asn:resource"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">ping</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 3: Allow AS153 Traceroute -->
+    <Policy PolicyId="allow-as153-traceroute"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>AS153 allows traceroute</Description>
+        <Rule RuleId="allow-as153-traceroute-rule" Effect="Permit">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:and">
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">153</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:custom:asn:resource"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">traceroute</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 4: Allow AS170 Ping -->
+    <Policy PolicyId="allow-as170-ping"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>AS170 allows ping</Description>
+        <Rule RuleId="allow-as170-ping-rule" Effect="Permit">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:and">
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">170</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:custom:asn:resource"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">ping</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 5: DENY all access to AS152 -->
+    <Policy PolicyId="deny-as152"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>Deny all access to AS152</Description>
+        <Rule RuleId="deny-as152-rule" Effect="Deny">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                    <AttributeValue DataType="string">152</AttributeValue>
+                    <AttributeDesignator
+                        AttributeId="urn:custom:asn:resource"
+                        Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                        DataType="string"
+                        MustBePresent="true"/>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 6: DENY all access to AS160 -->
+    <Policy PolicyId="deny-as160"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>Deny all access to AS160</Description>
+        <Rule RuleId="deny-as160-rule" Effect="Deny">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                    <AttributeValue DataType="string">160</AttributeValue>
+                    <AttributeDesignator
+                        AttributeId="urn:custom:asn:resource"
+                        Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                        DataType="string"
+                        MustBePresent="true"/>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 7: DENY AS150 from accessing AS171 -->
+    <Policy PolicyId="deny-as150-to-as171"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>Deny AS150 from accessing AS171</Description>
+        <Rule RuleId="deny-as150-to-as171-rule" Effect="Deny">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:and">
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">150</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:custom:asn:subject"
+                            Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">171</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:custom:asn:resource"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 8: DENY SSH to AS153 -->
+    <Policy PolicyId="deny-as153-ssh"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>Deny SSH to AS153</Description>
+        <Rule RuleId="deny-as153-ssh-rule" Effect="Deny">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:and">
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">153</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:custom:asn:resource"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">ssh</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 9: DENY SSH to AS170 -->
+    <Policy PolicyId="deny-as170-ssh"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>Deny SSH to AS170</Description>
+        <Rule RuleId="deny-as170-ssh-rule" Effect="Deny">
+            <Condition>
+                <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:and">
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">170</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:custom:asn:resource"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:resource"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
+                        <AttributeValue DataType="string">ssh</AttributeValue>
+                        <AttributeDesignator
+                            AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
+                            Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
+                            DataType="string"
+                            MustBePresent="true"/>
+                    </Apply>
+                </Apply>
+            </Condition>
+        </Rule>
+    </Policy>
+
+    <!-- POLICY 10: Default Deny -->
+    <Policy PolicyId="default-deny"
+            RuleCombiningAlgId="urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides">
+        <Description>Default deny all other traffic</Description>
+        <Rule RuleId="default-deny-rule" Effect="Deny"/>
+    </Policy>
+
+</PolicySet>

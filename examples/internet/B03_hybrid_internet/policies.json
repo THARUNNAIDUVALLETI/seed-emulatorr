@@ -1,0 +1,78 @@
+cat > policies.json << 'EOF'
+{
+  "policies": [
+    {
+      "id": "allow-ping-all",
+      "effect": "Permit",
+      "subject": "*",
+      "resource": "*",
+      "action": "ping"
+    },
+    {
+      "id": "allow-as153-ping",
+      "effect": "Permit",
+      "subject": "*",
+      "resource": "153",
+      "action": "ping"
+    },
+    {
+      "id": "allow-as153-traceroute",
+      "effect": "Permit",
+      "subject": "*",
+      "resource": "153",
+      "action": "traceroute"
+    },
+    {
+      "id": "allow-as170-ping",
+      "effect": "Permit",
+      "subject": "*",
+      "resource": "170",
+      "action": "ping"
+    },
+    {
+      "id": "deny-as152",
+      "effect": "Deny",
+      "subject": "*",
+      "resource": "152",
+      "action": "*"
+    },
+    {
+      "id": "deny-as160",
+      "effect": "Deny",
+      "subject": "*",
+      "resource": "160",
+      "action": "*"
+    },
+    {
+      "id": "deny-as150-to-as171",
+      "effect": "Deny",
+      "subject": "150",
+      "resource": "171",
+      "action": "*"
+    },
+    {
+      "id": "deny-as153-ssh",
+      "effect": "Deny",
+      "subject": "*",
+      "resource": "153",
+      "action": "ssh"
+    },
+    {
+      "id": "deny-as170-ssh",
+      "effect": "Deny",
+      "subject": "*",
+      "resource": "170",
+      "action": "ssh"
+    },
+    {
+      "id": "default-deny",
+      "effect": "Deny",
+      "subject": "*",
+      "resource": "*",
+      "action": "*"
+    }
+  ],
+  "combiningAlgorithm": "deny-overrides"
+}
+EOF
+
